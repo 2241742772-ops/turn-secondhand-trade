@@ -1,0 +1,16 @@
+@model Order
+@{
+    ViewData["Title"] = "交易详情";
+}
+<div class="card">
+    <h2 class="card-title">交易详情 #@Model.Id</h2>
+    <table class="table" style="max-width:560px;">
+        <tr><th style="width:120px;">商品</th><td>@Model.Goods?.Title</td></tr>
+        <tr><th>成交金额</th><td>￥@Model.DealPrice.ToString("F2")</td></tr>
+        <tr><th>买家</th><td>@Model.Buyer?.UserName</td></tr>
+        <tr><th>卖家</th><td>@Model.Seller?.UserName</td></tr>
+        <tr><th>下单时间</th><td>@Model.OrderTime.ToString("yyyy-MM-dd HH:mm")</td></tr>
+        <tr><th>完成时间</th><td>@Model.CompleteTime?.ToString("yyyy-MM-dd HH:mm")</td></tr>
+    </table>
+    <a class="btn btn-outline" asp-action="Index">返回</a>
+</div>

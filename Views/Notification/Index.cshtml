@@ -1,0 +1,36 @@
+@model List<Notification>
+@{
+    ViewData["Title"] = "通知";
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">通知</h2>
+    <form asp-action="MarkAllRead" method="post">
+        <button class="btn btn-sm btn-outline">全部已读</button>
+    </form>
+</div>
+<div class="card">
+    @if (Model.Any())
+    {
+        foreach (var n in Model)
+        {
+            <div class="comment-item @(n.IsRead ? "" : "unread")">
+                <p>@n.Content</p>
+                <div class="flex-between">
+                    <span class="text-muted">@n.CreatedTime.ToString("yyyy-MM-dd HH:mm")</span>
+                    <span>
+                        @if (!n.IsRead)
+                        {
+                            <form asp-action="MarkRead" asp-route-id="@n.Id" method="post" style="display:inline;">
+                                <button class="btn btn-sm btn-outline">标为已读</button>
+                            </form>
+                        }
+                        <form asp-action="Delete" asp-route-id="@n.Id" method="post" style="display:inline;">
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </form>
+                    </span>
+                </div>
+            </div>
+        }
+    }
+    else { <p class="text-muted">暂无通知。</p> }
+</div>

@@ -1,0 +1,19 @@
+@model ApplicationUser
+@{
+    ViewData["Title"] = "个人资料";
+    var roles = ViewBag.Roles as IList<string>;
+}
+<div class="card" style="max-width:560px;">
+    <div class="flex-between">
+        <h2 class="card-title" style="margin:0;">个人资料</h2>
+        <a class="btn btn-outline btn-sm" asp-action="Edit">编辑</a>
+    </div>
+    <table class="table mt-3">
+        <tr><th style="width:120px;">用户名</th><td>@Model.UserName</td></tr>
+        <tr><th>邮箱</th><td>@Model.Email</td></tr>
+        <tr><th>手机</th><td>@Model.PhoneNumber</td></tr>
+        <tr><th>默认地址</th><td>@Model.DefaultAddress</td></tr>
+        <tr><th>注册时间</th><td>@Model.CreatedTime.ToString("yyyy-MM-dd HH:mm")</td></tr>
+        <tr><th>角色</th><td>@string.Join("、", roles ?? new List<string>())</td></tr>
+    </table>
+</div>

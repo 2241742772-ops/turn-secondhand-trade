@@ -1,0 +1,29 @@
+@model List<Announcement>
+@{
+    ViewData["Title"] = "公告管理";
+    bool isAdmin = ViewBag.IsAdmin;
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">公告</h2>
+    @if (isAdmin) { <a class="btn" asp-action="Create">发布公告</a> }
+</div>
+<div class="card">
+    @foreach (var a in Model)
+    {
+        <div class="comment-item">
+            <p>@a.Content</p>
+            <div class="flex-between">
+                <span class="text-muted">@a.Creator?.UserName · @a.CreatedTime.ToString("yyyy-MM-dd HH:mm")</span>
+                @if (isAdmin)
+                {
+                    <span>
+                        <a class="btn btn-sm btn-outline" asp-action="Edit" asp-route-id="@a.Id">编辑</a>
+                        <form asp-action="Delete" asp-route-id="@a.Id" method="post" style="display:inline;" onsubmit="return confirm('确认删除？');">
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </form>
+                    </span>
+                }
+            </div>
+        </div>
+    }
+</div>

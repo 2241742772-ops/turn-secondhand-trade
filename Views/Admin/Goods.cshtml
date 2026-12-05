@@ -1,0 +1,28 @@
+@model List<Goods>
+@{
+    ViewData["Title"] = "最新商品";
+}
+<h2 class="card-title">最新商品</h2>
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead><tr><th>ID</th><th>标题</th><th>分类</th><th>卖家</th><th>价格</th><th>状态</th><th>时间</th></tr></thead>
+            <tbody>
+                @foreach (var g in Model)
+                {
+                    <tr>
+                        <td>@g.Id</td>
+                        <td><a asp-controller="Goods" asp-action="Details" asp-route-id="@g.Id">@g.Title</a></td>
+                        <td>@g.Category?.Name</td>
+                        <td>@g.Seller?.UserName</td>
+                        <td>￥@g.Price.ToString("F2")</td>
+                        <td>@g.Status</td>
+                        <td>@g.CreatedTime.ToString("MM-dd")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else { <p class="text-muted">暂无商品。</p> }
+</div>

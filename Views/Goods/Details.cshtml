@@ -1,0 +1,91 @@
+@model Goods
+@using System.Security.Claims
+@{
+    ViewData["Title"] = Model.Title;
+    var cover = Model.Images.OrderBy(i => i.SortOrder).FirstOrDefault();
+    bool isFavorited = ViewBag.IsFavorited;
+    bool isOwner = User.FindFirstValue(ClaimTypes.NameIdentifier) == Model.SellerId;
+    bool isAdmin = User.IsInRole("超级管理员") || User.IsInRole("商品管理员");
+}
+
+<div class="card">
+    <div class="goods-detail">
+        <div class="goods-detail-img">
+            @if (cover != null)
+            {
+                <img src="@cover.Url" alt="@Model.Title" />
+            }
+            else
+            {
+                <div class="goods-thumb" style="height:320px;font-size:16px;">暂无图片</div>
+            }
+        </div>
+        <div class="goods-detail-info">
+            <h1>@Model.Title</h1>
+            <div class="goods-price" style="font-size:28px;">￥@Model.Price.ToString("F2")</div>
+            <div class="goods-meta mt-2">
+                <span class="badge badge-primary">@Model.Category?.Name</span>
+                <span class="badge badge-muted">@Model.Status</span>
+            </div>
+            <p class="text-muted mt-2">卖家：@Model.Seller?.UserName &nbsp;|&nbsp; 发布于 @Model.CreatedTime.ToString("yyyy-MM-dd")</p>
+            <p style="white-space:pre-wrap;">@Model.Description</p>
+
+            <div class="mt-3 flex" style="gap:10px;">
+                @if (User.Identity?.IsAuthenticated == true && !isOwner && Model.Status == "在售")
+                {
+                    <a class="btn" asp-controller="Order" asp-action="Place" asp-route-goodsId="@Model.Id">立即购买</a>
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <button class="btn btn-outline @(isFavorited ? "faved" : "")" onclick="toggleFavorite(@Model.Id, this)">@(isFavorited ? "已收藏" : "收藏")</button>
+                }
+                @if (isOwner || isAdmin)
+                {
+                    <a class="btn btn-outline" asp-controller="GoodsPublish" asp-action="Edit" asp-route-id="@Model.Id">编辑</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="card-title">商品评论（@Model.Comments.Count）</h2>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="form-group">
+            <label>评分</label>
+            <select id="commentRating" class="form-control" style="width:120px;">
+                <option value="5">5 分</option>
+                <option value="4">4 分</option>
+                <option value="3">3 分</option>
+                <option value="2">2 分</option>
+                <option value="1">1 分</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <textarea id="commentContent" class="form-control" placeholder="写下你的评价..."></textarea>
+        </div>
+        <button class="btn" onclick="submitComment(@Model.Id)">发表评论</button>
+    }
+    else
+    {
+        <p class="text-muted"><a asp-controller="Account" asp-action="Login">登录</a>后可发表评论。</p>
+    }
+
+    <div class="mt-3">
+        @foreach (var c in Model.Comments.OrderByDescending(c => c.CreatedTime))
+        {
+            <div class="comment-item">
+                <div class="flex-between">
+                    <strong>@c.User?.UserName</strong>
+                    <span class="text-muted">评分 @c.Rating 分 · @c.CreatedTime.ToString("yyyy-MM-dd")</span>
+                </div>
+                <p>@c.Content</p>
+            </div>
+        }
+        @if (!Model.Comments.Any())
+        {
+            <p class="text-muted">暂无评论。</p>
+        }
+    </div>
+</div>

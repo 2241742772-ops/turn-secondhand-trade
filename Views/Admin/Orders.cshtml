@@ -1,0 +1,27 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "最新订单";
+}
+<h2 class="card-title">最新订单</h2>
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead><tr><th>ID</th><th>商品</th><th>买家</th><th>金额</th><th>状态</th><th>时间</th></tr></thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td>@o.Id</td>
+                        <td>@o.Goods?.Title</td>
+                        <td>@o.Buyer?.UserName</td>
+                        <td>￥@o.DealPrice.ToString("F2")</td>
+                        <td>@o.OrderStatus</td>
+                        <td>@o.OrderTime.ToString("MM-dd HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else { <p class="text-muted">暂无订单。</p> }
+</div>

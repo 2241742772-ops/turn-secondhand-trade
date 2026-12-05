@@ -1,0 +1,68 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "我的订单";
+    string view = ViewBag.View;
+}
+<div class="flex-between">
+    <div class="flex" style="gap:10px;">
+        <a class="btn @(view == "buyer" ? "" : "btn-outline")" asp-action="Index" asp-route-view="buyer">我买到的</a>
+        <a class="btn @(view == "seller" ? "" : "btn-outline")" asp-action="Index" asp-route-view="seller">我卖出的</a>
+    </div>
+</div>
+
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr><th>商品</th><th>金额</th><th>对方</th><th>状态</th><th>下单时间</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td><a asp-controller="Goods" asp-action="Details" asp-route-id="@o.GoodsId">@o.Goods?.Title</a></td>
+                        <td>￥@o.DealPrice.ToString("F2")</td>
+                        <td>@(view == "seller" ? o.Buyer?.UserName : o.Seller?.UserName)</td>
+                        <td>
+                            @switch (o.OrderStatus)
+                            {
+                                case "待付款": <span class="badge badge-warning">待付款</span>; break;
+                                case "待收货": <span class="badge badge-primary">待收货</span>; break;
+                                case "已完成": <span class="badge badge-success">已完成</span>; break;
+                                case "已取消": <span class="badge badge-muted">已取消</span>; break;
+                                default: <span class="badge badge-muted">@o.OrderStatus</span>; break;
+                            }
+                        </td>
+                        <td>@o.OrderTime.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <a class="btn btn-sm btn-outline" asp-action="Details" asp-route-id="@o.Id">详情</a>
+                            @if (view == "seller" && o.OrderStatus == "待付款")
+                            {
+                                <form asp-controller="SellerOrder" asp-action="ConfirmPayment" asp-route-id="@o.Id" method="post" style="display:inline;">
+                                    <button class="btn btn-sm btn-success" type="submit">确认收款</button>
+                                </form>
+                            }
+                            else if (view == "buyer" && o.OrderStatus == "待收货")
+                            {
+                                <form asp-controller="BuyerOrder" asp-action="ConfirmReceipt" asp-route-id="@o.Id" method="post" style="display:inline;">
+                                    <button class="btn btn-sm btn-success" type="submit">确认收货</button>
+                                </form>
+                            }
+                            else if (view == "buyer" && o.OrderStatus == "待付款")
+                            {
+                                <form asp-controller="BuyerOrder" asp-action="Cancel" asp-route-id="@o.Id" method="post" style="display:inline;" onsubmit="return confirm('确认取消订单？');">
+                                    <button class="btn btn-sm btn-danger" type="submit">取消</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">暂无订单。</p>
+    }
+</div>

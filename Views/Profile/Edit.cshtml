@@ -1,0 +1,23 @@
+@model ApplicationUser
+@{
+    ViewData["Title"] = "编辑资料";
+}
+<div class="card" style="max-width:480px;">
+    <h2 class="card-title">编辑资料</h2>
+    <form asp-action="Edit" method="post">
+        <div class="form-group">
+            <label>邮箱</label>
+            <input name="email" value="@Model.Email" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>手机号</label>
+            <input name="phoneNumber" value="@Model.PhoneNumber" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>默认收货地址</label>
+            <input name="defaultAddress" value="@Model.DefaultAddress" class="form-control" />
+        </div>
+        <button class="btn">保存</button>
+        <a class="btn btn-outline" asp-action="Index">返回</a>
+    </form>
+</div>

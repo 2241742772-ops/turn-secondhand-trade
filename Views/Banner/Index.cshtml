@@ -1,0 +1,31 @@
+@model List<Banner>
+@{
+    ViewData["Title"] = "轮播图管理";
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">轮播图管理</h2>
+    <a class="btn" asp-action="Create">新增</a>
+</div>
+<div class="card">
+    <table class="table">
+        <thead><tr><th>ID</th><th>标题</th><th>图片</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.Id</td>
+                    <td>@b.Title</td>
+                    <td>@if (!string.IsNullOrEmpty(b.ImageUrl)) { <img src="@b.ImageUrl" style="height:40px;" /> }</td>
+                    <td>@b.SortOrder</td>
+                    <td>@(b.IsActive ? "启用" : "停用")</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline" asp-action="Edit" asp-route-id="@b.Id">编辑</a>
+                        <form asp-action="Delete" asp-route-id="@b.Id" method="post" style="display:inline;" onsubmit="return confirm('确认删除？');">
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

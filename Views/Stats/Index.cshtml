@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "数据统计";
+}
+<h2 class="card-title">统计总览</h2>
+<div class="grid-2">
+    <div class="card"><h3>商品总数</h3><p class="goods-price">@ViewBag.GoodsCount</p></div>
+    <div class="card"><h3>在售商品</h3><p class="goods-price">@ViewBag.OnSale</p></div>
+    <div class="card"><h3>已售商品</h3><p class="goods-price">@ViewBag.Sold</p></div>
+    <div class="card"><h3>注册用户</h3><p class="goods-price">@ViewBag.UserCount</p></div>
+    <div class="card"><h3>订单总数</h3><p class="goods-price">@ViewBag.OrderCount</p></div>
+    <div class="card"><h3>已完成订单</h3><p class="goods-price">@ViewBag.Completed</p></div>
+    <div class="card"><h3>成交额</h3><p class="goods-price">￥@ViewBag.Turnover</p></div>
+</div>
+<div class="category-row mt-3">
+    <a class="category-chip" asp-action="CategoryStats">分类统计</a>
+    <a class="category-chip" asp-action="TrendStats">趋势统计</a>
+</div>

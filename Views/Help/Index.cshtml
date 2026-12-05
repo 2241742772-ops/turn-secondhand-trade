@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "帮助中心";
+    var announcement = ViewBag.Announcement as Announcement;
+}
+<h2 class="card-title">帮助中心</h2>
+@if (announcement != null)
+{
+    <div class="alert alert-info">📢 @announcement.Content</div>
+}
+<div class="grid-2">
+    <a class="card" asp-action="Faq"><h3 class="card-title">常见问题</h3><p class="text-muted">查看常见问题解答</p></a>
+    <a class="card" asp-action="Guide"><h3 class="card-title">使用指南</h3><p class="text-muted">了解如何使用本平台</p></a>
+</div>

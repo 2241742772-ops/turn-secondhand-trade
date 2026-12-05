@@ -1,0 +1,77 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - 转一转校园二手交易</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" asp-controller="Home" asp-action="Index">转一转<span>校园二手交易</span></a>
+            <nav class="main-nav">
+                <a asp-controller="Home" asp-action="Index">首页</a>
+                <a asp-controller="Goods" asp-action="Index">逛一逛</a>
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <a asp-controller="GoodsPublish" asp-action="Create">发布商品</a>
+                    <a asp-controller="Order" asp-action="Index">我的订单</a>
+                    <a asp-controller="Favorite" asp-action="Index">我的收藏</a>
+                    <a asp-controller="Notification" asp-action="Index">通知</a>
+                    @if (User.IsInRole("超级管理员") || User.IsInRole("商品管理员"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index">管理后台</a>
+                    }
+                }
+            </nav>
+            <div class="user-area">
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <div class="dropdown">
+                        <button class="user-btn">@User.Identity?.Name</button>
+                        <div class="dropdown-menu">
+                            <a asp-controller="Profile" asp-action="Index">个人资料</a>
+                            <a asp-controller="Address" asp-action="Index">收货地址</a>
+                            <a asp-controller="Profile" asp-action="ChangePassword">修改密码</a>
+                            <a asp-controller="Message" asp-action="Index">站内私信</a>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                                <button type="submit">退出登录</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a class="btn-link" asp-controller="Account" asp-action="Login">登录</a>
+                    <a class="btn btn-primary" asp-controller="Account" asp-action="Register">注册</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @if (TempData["Success"] is string success)
+        {
+            <div class="alert alert-success">@success</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger">@error</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>转一转 · 校园二手物品交易系统 &copy; @DateTime.Now.Year</p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

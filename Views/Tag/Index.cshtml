@@ -1,0 +1,28 @@
+@model List<Tag>
+@{
+    ViewData["Title"] = "标签管理";
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">标签管理</h2>
+    <a class="btn" asp-action="Create">新增标签</a>
+</div>
+<div class="card">
+    <table class="table">
+        <thead><tr><th>ID</th><th>名称</th><th>操作</th></tr></thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Id</td>
+                    <td>@t.Name</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline" asp-action="Edit" asp-route-id="@t.Id">编辑</a>
+                        <form asp-action="Delete" asp-route-id="@t.Id" method="post" style="display:inline;" onsubmit="return confirm('确认删除？');">
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

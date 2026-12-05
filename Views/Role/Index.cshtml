@@ -1,0 +1,29 @@
+@model List<Microsoft.AspNetCore.Identity.IdentityRole>
+@{
+    ViewData["Title"] = "角色管理";
+    var counts = ViewBag.Counts as Dictionary<string, int>;
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">角色管理</h2>
+    <a class="btn" asp-action="Create">新增角色</a>
+</div>
+<div class="card">
+    <table class="table">
+        <thead><tr><th>名称</th><th>用户数</th><th>操作</th></tr></thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Name</td>
+                    <td>@(counts != null && counts.ContainsKey(r.Name!) ? counts[r.Name!] : 0)</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline" asp-action="Edit" asp-route-id="@r.Id">编辑</a>
+                        <form asp-action="Delete" asp-route-id="@r.Id" method="post" style="display:inline;" onsubmit="return confirm('确认删除？');">
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

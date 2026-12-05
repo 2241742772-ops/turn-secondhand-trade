@@ -1,0 +1,41 @@
+@model List<Goods>
+@{
+    ViewData["Title"] = "搜索结果";
+    string keyword = ViewBag.Keyword;
+    int page = ViewBag.Page;
+    int totalPages = ViewBag.TotalPages;
+    int total = ViewBag.Total;
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">搜索「@keyword」的结果</h2>
+    <a asp-controller="Search" asp-action="Advanced" asp-route-keyword="@keyword">高级搜索</a>
+</div>
+<p class="text-muted">共 @total 件</p>
+
+@if (Model.Any())
+{
+    <div class="goods-grid">
+        @foreach (var g in Model)
+        {
+            <partial name="_GoodsCard" model="g" />
+        }
+    </div>
+    @if (totalPages > 1)
+    {
+        <div class="pager">
+            @if (page > 1)
+            {
+                <a asp-action="Index" asp-route-keyword="@keyword" asp-route-page="@(page - 1)">上一页</a>
+            }
+            <span class="current">@(page) / @(totalPages)</span>
+            @if (page < totalPages)
+            {
+                <a asp-action="Index" asp-route-keyword="@keyword" asp-route-page="@(page + 1)">下一页</a>
+            }
+        </div>
+    }
+}
+else
+{
+    <div class="card text-muted">没有找到相关商品。</div>
+}

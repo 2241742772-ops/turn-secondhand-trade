@@ -1,0 +1,14 @@
+@model AuditLog
+@{
+    ViewData["Title"] = "日志详情";
+}
+<div class="card" style="max-width:560px;">
+    <h2 class="card-title">日志详情</h2>
+    <table class="table">
+        <tr><th style="width:120px;">操作人</th><td>@Model.UserName</td></tr>
+        <tr><th>动作</th><td>@Model.Action</td></tr>
+        <tr><th>详情</th><td>@Model.Detail</td></tr>
+        <tr><th>时间</th><td>@Model.CreatedTime.ToString("yyyy-MM-dd HH:mm:ss")</td></tr>
+    </table>
+    <a class="btn btn-outline" asp-action="Index">返回</a>
+</div>

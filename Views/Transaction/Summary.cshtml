@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "交易统计";
+}
+<h2 class="card-title">我的交易统计</h2>
+<div class="grid-2">
+    <div class="card"><h3 class="card-title">买入次数</h3><p class="goods-price">@ViewBag.BoughtCount</p></div>
+    <div class="card"><h3 class="card-title">卖出次数</h3><p class="goods-price">@ViewBag.SoldCount</p></div>
+    <div class="card"><h3 class="card-title">累计支出</h3><p class="goods-price">￥@ViewBag.Spent</p></div>
+    <div class="card"><h3 class="card-title">累计收入</h3><p class="goods-price">￥@ViewBag.Earned</p></div>
+</div>

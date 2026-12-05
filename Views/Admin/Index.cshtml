@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "管理后台";
+}
+<h2 class="card-title">后台仪表盘</h2>
+<div class="grid-2">
+    <div class="card"><h3>商品总数</h3><p class="goods-price">@ViewBag.GoodsCount</p></div>
+    <div class="card"><h3>在售商品</h3><p class="goods-price">@ViewBag.OnSaleCount</p></div>
+    <div class="card"><h3>待审核商品</h3><p class="goods-price">@ViewBag.PendingAudit</p></div>
+    <div class="card"><h3>注册用户</h3><p class="goods-price">@ViewBag.UserCount</p></div>
+    <div class="card"><h3>订单总数</h3><p class="goods-price">@ViewBag.OrderCount</p></div>
+    <div class="card"><h3>已完成订单</h3><p class="goods-price">@ViewBag.CompletedOrder</p></div>
+    <div class="card"><h3>待处理举报</h3><p class="goods-price">@ViewBag.ReportCount</p></div>
+    <div class="card"><h3>公告数量</h3><p class="goods-price">@ViewBag.AnnouncementCount</p></div>
+</div>
+
+<div class="card mt-3">
+    <h3 class="card-title">快捷入口</h3>
+    <div class="category-row">
+        <a class="category-chip" asp-controller="GoodsAudit" asp-action="Index">商品审核</a>
+        <a class="category-chip" asp-controller="UserManage" asp-action="Index">用户管理</a>
+        <a class="category-chip" asp-controller="Category" asp-action="Index">分类管理</a>
+        <a class="category-chip" asp-controller="OrderAdmin" asp-action="Index">订单管理</a>
+        <a class="category-chip" asp-controller="Announcement" asp-action="Index">公告管理</a>
+        <a class="category-chip" asp-controller="Banner" asp-action="Index">轮播图管理</a>
+        <a class="category-chip" asp-controller="Stats" asp-action="Index">数据统计</a>
+        <a class="category-chip" asp-controller="AuditLog" asp-action="Index">操作日志</a>
+    </div>
+</div>

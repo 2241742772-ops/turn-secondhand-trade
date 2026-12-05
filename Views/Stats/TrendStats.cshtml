@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "趋势统计";
+    var goodsTrend = ViewBag.GoodsTrend as IEnumerable<dynamic>;
+    var orderTrend = ViewBag.OrderTrend as IEnumerable<dynamic>;
+}
+<div class="grid-2">
+    <div class="card">
+        <h3 class="card-title">商品发布趋势（按月）</h3>
+        <table class="table">
+            <thead><tr><th>月份</th><th>发布数</th></tr></thead>
+            <tbody>
+                @foreach (var g in goodsTrend ?? new List<dynamic>())
+                {
+                    <tr><td>@g.Year-@g.Month</td><td>@g.Count</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <h3 class="card-title">订单趋势（按月）</h3>
+        <table class="table">
+            <thead><tr><th>月份</th><th>订单数</th></tr></thead>
+            <tbody>
+                @foreach (var o in orderTrend ?? new List<dynamic>())
+                {
+                    <tr><td>@o.Year-@o.Month</td><td>@o.Count</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

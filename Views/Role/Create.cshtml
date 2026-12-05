@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "新增角色";
+}
+<div class="card" style="max-width:480px;">
+    <h2 class="card-title">新增角色</h2>
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label>角色名称</label>
+            <input name="name" class="form-control" />
+        </div>
+        <button class="btn">保存</button>
+        <a class="btn btn-outline" asp-action="Index">返回</a>
+    </form>
+</div>

@@ -1,0 +1,29 @@
+@model Order
+@{
+    ViewData["Title"] = "订单详情";
+    var cover = Model.Goods?.Images.OrderBy(i => i.SortOrder).FirstOrDefault();
+}
+<div class="card">
+    <h2 class="card-title">订单 #@Model.Id</h2>
+    <div class="flex" style="gap:16px;">
+        <div class="goods-thumb" style="width:120px;height:120px;flex:none;">
+            @if (cover != null) { <img src="@cover.Url" /> } else { <span>无图</span> }
+        </div>
+        <div>
+            <div class="goods-title"><a asp-controller="Goods" asp-action="Details" asp-route-id="@Model.GoodsId">@Model.Goods?.Title</a></div>
+            <p class="text-muted">成交价：￥@Model.DealPrice.ToString("F2")</p>
+        </div>
+    </div>
+    <table class="table mt-3" style="max-width:560px;">
+        <tr><th style="width:120px;">买家</th><td>@Model.Buyer?.UserName</td></tr>
+        <tr><th>卖家</th><td>@Model.Seller?.UserName</td></tr>
+        <tr><th>状态</th><td>@Model.OrderStatus</td></tr>
+        <tr><th>收货地址</th><td>@Model.ShippingAddress</td></tr>
+        <tr><th>下单时间</th><td>@Model.OrderTime.ToString("yyyy-MM-dd HH:mm")</td></tr>
+        @if (Model.CompleteTime != null)
+        {
+            <tr><th>完成时间</th><td>@Model.CompleteTime?.ToString("yyyy-MM-dd HH:mm")</td></tr>
+        }
+    </table>
+    <a class="btn btn-outline" asp-action="Index">返回</a>
+</div>

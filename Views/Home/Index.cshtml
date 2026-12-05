@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "首页";
+    var banners = ViewBag.Banners as List<Banner> ?? new();
+    var categories = ViewBag.Categories as List<Category> ?? new();
+    var latest = ViewBag.LatestGoods as List<Goods> ?? new();
+    var announcement = ViewBag.Announcement as Announcement;
+}
+
+@if (banners.Any())
+{
+    <div class="banner">
+        <div class="banner-item active">
+            <h1>@banners[0].Title</h1>
+            <p>在校闲置轻松转手 · 绿色环保 · 物尽其用</p>
+            <a class="btn" asp-controller="Goods" asp-action="Index">立即逛逛</a>
+        </div>
+    </div>
+}
+
+@if (announcement != null)
+{
+    <div class="alert alert-info">📢 @announcement.Content</div>
+}
+
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">商品分类</h2>
+    <a asp-controller="Goods" asp-action="Index">查看全部 →</a>
+</div>
+<div class="category-row">
+    @foreach (var c in categories)
+    {
+        <a class="category-chip" asp-controller="Goods" asp-action="Index" asp-route-categoryId="@c.Id">@c.Name</a>
+    }
+</div>
+
+<div class="flex-between mt-3">
+    <h2 class="card-title" style="margin:0;">最新上架</h2>
+    <span class="text-muted">在售 @ViewBag.GoodsCount 件 · 注册用户 @ViewBag.UserCount 人</span>
+</div>
+@if (latest.Any())
+{
+    <div class="goods-grid">
+        @foreach (var g in latest)
+        {
+            <partial name="_GoodsCard" model="g" />
+        }
+    </div>
+}
+else
+{
+    <div class="card text-muted">暂无在售商品，快去发布第一件吧！</div>
+}

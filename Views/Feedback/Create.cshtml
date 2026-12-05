@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "提交反馈";
+}
+<div class="card" style="max-width:560px;">
+    <h2 class="card-title">提交反馈</h2>
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label>反馈内容</label>
+            <textarea name="content" class="form-control" placeholder="请描述你的问题或建议"></textarea>
+        </div>
+        <div class="form-group">
+            <label>联系方式（可选）</label>
+            <input name="contact" class="form-control" />
+        </div>
+        <button class="btn">提交</button>
+    </form>
+</div>

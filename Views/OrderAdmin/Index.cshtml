@@ -1,0 +1,55 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "订单管理";
+    string status = ViewBag.Status;
+    string[] statuses = { "全部", "待付款", "待收货", "已完成", "已取消" };
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">订单管理</h2>
+    <form method="get" asp-action="Index" class="flex" style="gap:8px;">
+        <select name="status" class="form-control" style="width:140px;">
+            @foreach (var s in statuses)
+            {
+                if (s == status) { <option value="@s" selected>@s</option> }
+                else { <option value="@s">@s</option> }
+            }
+        </select>
+        <button class="btn" type="submit">筛选</button>
+    </form>
+</div>
+
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead><tr><th>ID</th><th>商品</th><th>买家</th><th>卖家</th><th>金额</th><th>状态</th><th>时间</th><th>操作</th></tr></thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td>@o.Id</td>
+                        <td>@o.Goods?.Title</td>
+                        <td>@o.Buyer?.UserName</td>
+                        <td>@o.Seller?.UserName</td>
+                        <td>￥@o.DealPrice.ToString("F2")</td>
+                        <td>@o.OrderStatus</td>
+                        <td>@o.OrderTime.ToString("MM-dd HH:mm")</td>
+                        <td>
+                            <a class="btn btn-sm btn-outline" asp-action="Details" asp-route-id="@o.Id">详情</a>
+                            @if (o.OrderStatus != "已完成" && o.OrderStatus != "已取消")
+                            {
+                                <form asp-action="MarkComplete" asp-route-id="@o.Id" method="post" style="display:inline;">
+                                    <button class="btn btn-sm btn-success">完成</button>
+                                </form>
+                            }
+                            <form asp-action="Delete" asp-route-id="@o.Id" method="post" style="display:inline;" onsubmit="return confirm('确认删除？');">
+                                <button class="btn btn-sm btn-danger">删除</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else { <p class="text-muted">暂无订单。</p> }
+</div>

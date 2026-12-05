@@ -1,0 +1,33 @@
+@model List<Favorite>
+@{
+    ViewData["Title"] = "我的收藏";
+}
+<h2 class="card-title">我的收藏</h2>
+@if (Model.Any())
+{
+    <div class="goods-grid">
+        @foreach (var f in Model)
+        {
+            <div class="goods-card">
+                <a asp-controller="Goods" asp-action="Details" asp-route-id="@f.GoodsId">
+                    @{
+                        var img = f.Goods?.Images.OrderBy(i => i.SortOrder).FirstOrDefault();
+                    }
+                    <div class="goods-thumb">
+                        @if (img != null) { <img src="@img.Url" /> } else { <span>无图</span> }
+                    </div>
+                    <div class="goods-body">
+                        <div class="goods-title">@f.Goods?.Title</div>
+                        <div class="goods-price">￥@f.Goods?.Price.ToString("F2")</div>
+                    </div>
+                </a>
+                <div style="padding:0 14px 12px;">
+                    <form asp-action="Remove" asp-route-id="@f.Id" method="post">
+                        <button class="btn btn-sm btn-danger">取消收藏</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+else { <div class="card text-muted">暂无收藏。</div> }

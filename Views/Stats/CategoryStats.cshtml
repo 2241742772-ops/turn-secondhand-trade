@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "分类统计";
+    var data = ViewBag.Data as IEnumerable<dynamic>;
+}
+<h2 class="card-title">分类统计</h2>
+<div class="card">
+    <table class="table">
+        <thead><tr><th>分类</th><th>商品总数</th><th>在售</th><th>已售</th></tr></thead>
+        <tbody>
+            @foreach (var d in data ?? new List<dynamic>())
+            {
+                <tr>
+                    <td>@d.Name</td>
+                    <td>@d.GoodsCount</td>
+                    <td>@d.OnSale</td>
+                    <td>@d.Sold</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

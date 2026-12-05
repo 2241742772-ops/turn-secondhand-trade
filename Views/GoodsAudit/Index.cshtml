@@ -1,0 +1,55 @@
+@model List<Goods>
+@{
+    ViewData["Title"] = "商品审核";
+    string status = ViewBag.Status;
+    string[] statuses = { "待审核", "在售", "已售", "已拒绝", "已下架" };
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">商品审核</h2>
+    <div class="flex" style="gap:8px;">
+        @foreach (var s in statuses)
+        {
+            <a class="btn btn-sm @(status == s ? "" : "btn-outline")" asp-action="Index" asp-route-status="@s">@s</a>
+        }
+    </div>
+</div>
+
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead><tr><th>ID</th><th>商品</th><th>分类</th><th>卖家</th><th>价格</th><th>时间</th><th>操作</th></tr></thead>
+            <tbody>
+                @foreach (var g in Model)
+                {
+                    <tr>
+                        <td>@g.Id</td>
+                        <td><a asp-controller="Goods" asp-action="Details" asp-route-id="@g.Id">@g.Title</a></td>
+                        <td>@g.Category?.Name</td>
+                        <td>@g.Seller?.UserName</td>
+                        <td>￥@g.Price.ToString("F2")</td>
+                        <td>@g.CreatedTime.ToString("MM-dd HH:mm")</td>
+                        <td>
+                            @if (g.Status == "待审核")
+                            {
+                                <form asp-action="Approve" asp-route-id="@g.Id" method="post" style="display:inline;">
+                                    <button class="btn btn-sm btn-success">通过</button>
+                                </form>
+                                <form asp-action="Reject" asp-route-id="@g.Id" method="post" style="display:inline;">
+                                    <button class="btn btn-sm btn-danger">驳回</button>
+                                </form>
+                            }
+                            else if (g.Status == "在售")
+                            {
+                                <form asp-action="Revoke" asp-route-id="@g.Id" method="post" style="display:inline;">
+                                    <button class="btn btn-sm btn-danger">下架</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else { <p class="text-muted">暂无「@status」状态的商品。</p> }
+</div>

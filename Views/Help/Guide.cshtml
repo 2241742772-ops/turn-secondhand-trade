@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "使用指南";
+    var categories = ViewBag.Categories as List<Category> ?? new();
+}
+<h2 class="card-title">使用指南</h2>
+<div class="card">
+    <h3 class="card-title">买家流程</h3>
+    <p>注册登录 → 浏览/搜索商品 → 查看详情 → 立即购买 → 填写地址 → 确认收货</p>
+    <h3 class="card-title">卖家流程</h3>
+    <p>注册登录 → 发布商品 → 等待审核 → 商品上架 → 确认收款 → 等待买家收货</p>
+    <h3 class="card-title">管理员流程</h3>
+    <p>审核商品 → 管理用户 → 管理订单 → 发布公告 → 查看统计</p>
+    <h3 class="card-title">商品分类</h3>
+    <div class="category-row">
+        @foreach (var c in categories)
+        {
+            <span class="category-chip">@c.Name</span>
+        }
+    </div>
+</div>

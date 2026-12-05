@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "举报商品";
+    int goodsId = ViewBag.GoodsId;
+}
+<div class="card" style="max-width:480px;">
+    <h2 class="card-title">举报商品</h2>
+    <form asp-action="Create" method="post">
+        <input type="hidden" name="goodsId" value="@goodsId" />
+        <div class="form-group">
+            <label>举报原因</label>
+            <textarea name="reason" class="form-control" placeholder="请说明举报原因"></textarea>
+        </div>
+        <button class="btn">提交举报</button>
+    </form>
+</div>

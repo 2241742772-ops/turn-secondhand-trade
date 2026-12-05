@@ -1,0 +1,62 @@
+@model List<Goods>
+@{
+    ViewData["Title"] = "逛一逛";
+    var categories = ViewBag.Categories as List<Category> ?? new();
+    int categoryId = ViewBag.CategoryId;
+    string keyword = ViewBag.Keyword;
+    int page = ViewBag.Page;
+    int totalPages = ViewBag.TotalPages;
+    int total = ViewBag.Total;
+}
+
+<div class="card">
+    <form class="toolbar" method="get" asp-action="Index">
+        <select name="categoryId" class="form-control">
+            <option value="0">全部分类</option>
+            @foreach (var c in categories)
+            {
+                if (c.Id == categoryId)
+                {
+                    <option value="@c.Id" selected>@c.Name</option>
+                }
+                else
+                {
+                    <option value="@c.Id">@c.Name</option>
+                }
+            }
+        </select>
+        <input name="keyword" class="form-control" placeholder="搜索商品..." value="@keyword" />
+        <button type="submit" class="btn">搜索</button>
+    </form>
+</div>
+
+<p class="text-muted">共 @total 件在售商品</p>
+
+@if (Model.Any())
+{
+    <div class="goods-grid">
+        @foreach (var g in Model)
+        {
+            <partial name="_GoodsCard" model="g" />
+        }
+    </div>
+
+    @if (totalPages > 1)
+    {
+        <div class="pager">
+            @if (page > 1)
+            {
+                <a asp-action="Index" asp-route-categoryId="@categoryId" asp-route-keyword="@keyword" asp-route-page="@(page - 1)">上一页</a>
+            }
+            <span class="current">@(page) / @(totalPages)</span>
+            @if (page < totalPages)
+            {
+                <a asp-action="Index" asp-route-categoryId="@categoryId" asp-route-keyword="@keyword" asp-route-page="@(page + 1)">下一页</a>
+            }
+        </div>
+    }
+}
+else
+{
+    <div class="card text-muted">没有找到相关商品。</div>
+}

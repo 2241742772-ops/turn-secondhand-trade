@@ -1,0 +1,41 @@
+@model List<Feedback>
+@{
+    ViewData["Title"] = "意见反馈";
+    bool isAdmin = ViewBag.IsAdmin;
+}
+<div class="flex-between">
+    <h2 class="card-title" style="margin:0;">意见反馈</h2>
+    <a class="btn" asp-action="Create">提交反馈</a>
+</div>
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead><tr><th>内容</th><th>联系方式</th><th>用户</th><th>状态</th><th>时间</th>@if (isAdmin) { <th>操作</th> }</tr></thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>@f.Content</td>
+                        <td>@f.Contact</td>
+                        <td>@f.User?.UserName</td>
+                        <td>@f.Status</td>
+                        <td>@f.CreatedTime.ToString("yyyy-MM-dd")</td>
+                        @if (isAdmin)
+                        {
+                            <td>
+                                @if (f.Status == "待处理")
+                                {
+                                    <form asp-action="Handle" asp-route-id="@f.Id" method="post">
+                                        <button class="btn btn-sm btn-success">标记处理</button>
+                                    </form>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else { <p class="text-muted">暂无反馈。</p> }
+</div>

@@ -1,0 +1,27 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "交易记录";
+}
+<h2 class="card-title">交易记录</h2>
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead><tr><th>商品</th><th>金额</th><th>买家</th><th>卖家</th><th>完成时间</th><th>操作</th></tr></thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td>@o.Goods?.Title</td>
+                        <td>￥@o.DealPrice.ToString("F2")</td>
+                        <td>@o.Buyer?.UserName</td>
+                        <td>@o.Seller?.UserName</td>
+                        <td>@o.CompleteTime?.ToString("yyyy-MM-dd")</td>
+                        <td><a class="btn btn-sm btn-outline" asp-action="Details" asp-route-id="@o.Id">详情</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else { <p class="text-muted">暂无交易记录。</p> }
+</div>

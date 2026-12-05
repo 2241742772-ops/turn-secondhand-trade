@@ -1,0 +1,43 @@
+@model List<ApplicationUser>
+@{
+    ViewData["Title"] = "用户管理";
+    string keyword = ViewBag.Keyword;
+}
+<div class="card">
+    <form class="toolbar" method="get" asp-action="Index">
+        <input name="keyword" class="form-control" placeholder="搜索用户名/邮箱" value="@keyword" />
+        <button class="btn">搜索</button>
+    </form>
+</div>
+<div class="card">
+    <table class="table">
+        <thead><tr><th>用户名</th><th>邮箱</th><th>手机</th><th>状态</th><th>注册时间</th><th>操作</th></tr></thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.UserName</td>
+                    <td>@u.Email</td>
+                    <td>@u.PhoneNumber</td>
+                    <td>@(u.Status == "active" ? "正常" : "已禁用")</td>
+                    <td>@u.CreatedTime.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline" asp-action="Details" asp-route-id="@u.Id">详情</a>
+                        @if (u.Status == "active")
+                        {
+                            <form asp-action="Disable" asp-route-id="@u.Id" method="post" style="display:inline;" onsubmit="return confirm('确认禁用？');">
+                                <button class="btn btn-sm btn-danger">禁用</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Enable" asp-route-id="@u.Id" method="post" style="display:inline;">
+                                <button class="btn btn-sm btn-success">启用</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
